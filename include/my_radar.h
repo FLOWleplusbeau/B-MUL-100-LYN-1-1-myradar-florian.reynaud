@@ -1,0 +1,53 @@
+/*
+** EPITECH PROJECT, 2023
+** bsRadar
+** File description:
+** radar
+*/
+
+#ifndef RADAR_H_
+    #define RADAR_H_
+
+    #define WINDOW_LENGTH 1920
+    #define WINDOW_HEIGTH 1080
+
+typedef struct background {
+    sfTexture *texture;
+    sfSprite *sprite;
+}background_t;
+
+typedef struct plane {
+    int id;
+    sfTexture *texture;
+    sfSprite *sprite;
+    sfRectangleShape *hitbox;
+    sfVector2f start_pos;
+    sfVector2f end_pos;
+    sfVector2f direction;
+    int speed;
+}plane_t;
+
+typedef struct simu {
+    linked_list_t *planes;
+    linked_list_t *towers;
+    sfClock *clock;
+    int show_hitboxes;
+    int show_sprites;
+}simulation_t;
+
+int main_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
+    simulation_t *simu);
+simulation_t create_simulation(void);
+int do_simulation(void);
+void destroy_simulation(background_t *bg, simulation_t *simu);
+int simulation_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
+    simulation_t *simu);
+
+void create_plane(simulation_t *simu, sfVector2f start_pos);
+void destroy_plane(plane_t *plane);
+void destroy_plane_list(linked_list_t *planes);
+void update_planes(sfRenderWindow *window, simulation_t *simu);
+void draw_plane(sfRenderWindow *window, plane_t *plane,
+    simulation_t *simu);
+
+#endif /* !RADAR_H_ */

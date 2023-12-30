@@ -1,0 +1,62 @@
+/*
+** EPITECH PROJECT, 2023
+** bsRadar
+** File description:
+** create_plane
+*/
+
+#include <SFML/Audio.h>
+#include <SFML/Graphics.h>
+#include "../../include/my.h"
+#include "../../include/mylist.h"
+#include "../../include/my_radar.h"
+#include <stdlib.h>
+
+sfRectangleShape *create_plane_hitbox(sfVector2f start_pos)
+{
+    sfRectangleShape *rect = sfRectangleShape_create();
+    sfVector2f size;
+    sfVector2f origin;
+
+    size.x = 20;
+    size.y = 20;
+    origin.x = size.x / 2;
+    origin.y = size.y / 2;
+    sfRectangleShape_setOrigin(rect, origin);
+    sfRectangleShape_setPosition(rect, start_pos);
+    sfRectangleShape_setSize(rect, size);
+    sfRectangleShape_setOutlineThickness(rect, 2);
+    sfRectangleShape_setOutlineColor(rect, sfGreen);
+    sfRectangleShape_setFillColor(rect, sfTransparent);
+    return rect;
+}
+
+static void create_plane_sprite(plane_t *plane)
+{
+    sfVector2f origin;
+    sfVector2f scale;
+
+    plane->sprite = sfSprite_create();
+    sfSprite_setTexture(plane->sprite, plane->texture, sfTrue);
+    origin.x = sfTexture_getSize(plane->texture).x / 2;
+    origin.y = sfTexture_getSize(plane->texture).y / 2;
+    sfSprite_setOrigin(plane->sprite, origin);
+    sfSprite_setPosition(plane->sprite, plane->start_pos);
+    scale.x = 0.2;
+    scale.y = 0.2;
+    sfSprite_setScale(plane->sprite, scale);
+}
+
+void create_plane(simulation_t *simu, sfVector2f start_pos)
+{
+    plane_t *plane = malloc(sizeof(plane_t));
+
+    plane->start_pos = start_pos;
+    plane->direction.x = 1;
+    plane->direction.y = 0;
+    plane->speed = 8;
+    plane->hitbox = create_plane_hitbox(plane->start_pos);
+    plane->texture = sfTexture_createFromFile("assets/plane.png", NULL);
+    create_plane_sprite(plane);
+    push_to_list(&simu->planes, plane);
+}
