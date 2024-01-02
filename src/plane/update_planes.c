@@ -34,8 +34,8 @@ static void plane_out_of_bound_logic(plane_t *plane, sfVector2f plane_pos)
     }
     if (plane_pos.y > WINDOW_HEIGTH) {
         new_pos.y = plane_pos.y - WINDOW_HEIGTH;
-    } else if (plane_pos.x < 0) {
-        new_pos.x = plane_pos.y + WINDOW_HEIGTH;
+    } else if (plane_pos.y < 0) {
+        new_pos.y = plane_pos.y + WINDOW_HEIGTH;
     }
     sfSprite_setPosition(plane->sprite, new_pos);
     sfRectangleShape_setPosition(plane->hitbox, new_pos);

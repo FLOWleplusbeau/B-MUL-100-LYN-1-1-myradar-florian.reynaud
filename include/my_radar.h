@@ -43,7 +43,8 @@ void destroy_simulation(background_t *bg, simulation_t *simu);
 int simulation_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
     simulation_t *simu);
 
-void create_plane(simulation_t *simu, sfVector2f start_pos);
+void create_plane(simulation_t *simu, sfVector2f start_pos,
+    sfVector2f end_pos);
 void destroy_plane(plane_t *plane);
 void destroy_plane_list(linked_list_t *planes);
 void update_planes(sfRenderWindow *window, simulation_t *simu);

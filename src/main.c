@@ -51,11 +51,11 @@ char *get_file_buff(char *file_path)
 
 int main(int ac, char **av)
 {
-    int return_code = 0;
+    int return_code = 84;
 
     if (ac == 2 && my_strcmp(av[1], "-h") == 0){
         put_description();
-    } else {
+    } else if (ac == 2){
         return_code = do_simulation();
     }
     return return_code;

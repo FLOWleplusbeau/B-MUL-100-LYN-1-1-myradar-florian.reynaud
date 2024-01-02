@@ -16,7 +16,7 @@ SRC	=	src/main.c	\
 		src/plane/update_planes.c	\
 
 
-NAME = bs_radar
+NAME = my_radar
 
 LIB_SRC	= 	$(wildcard	lib/my/*.c)
 
@@ -24,7 +24,7 @@ LIB_OBJ	=	$(LIB_SRC:.c=.o)
 
 LIB_NAME	=	libmy.a
 
-LIB_FLAG	=	-L./ -lmy
+LIB_FLAG	=	-L./ -lmy -lm
 
 CSFML_FLAG	=	-lcsfml-graphics -lcsfml-system -lcsfml-window -lcsfml-audio
 

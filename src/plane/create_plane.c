@@ -11,6 +11,7 @@
 #include "../../include/mylist.h"
 #include "../../include/my_radar.h"
 #include <stdlib.h>
+#include <math.h>
 
 sfRectangleShape *create_plane_hitbox(sfVector2f start_pos)
 {
@@ -47,13 +48,29 @@ static void create_plane_sprite(plane_t *plane)
     sfSprite_setScale(plane->sprite, scale);
 }
 
-void create_plane(simulation_t *simu, sfVector2f start_pos)
+static sfVector2f create_direction(sfVector2f start_pos, sfVector2f end_pos)
+{
+    sfVector2f direction;
+    float norme;
+
+    direction.x = end_pos.x - start_pos.x;
+    direction.y = end_pos.y - start_pos.y;
+    my_put_nbr((int)(end_pos.x));
+    my_putchar('\n');
+    norme = (direction.x * direction.x) + (direction.y * direction.y);
+    norme = sqrtf(norme);
+    direction.x = direction.x / norme;
+    direction.y = direction.y / norme;
+    return direction;
+}
+
+void create_plane(simulation_t *simu, sfVector2f start_pos, sfVector2f end_pos)
 {
     plane_t *plane = malloc(sizeof(plane_t));
 
     plane->start_pos = start_pos;
-    plane->direction.x = 1;
-    plane->direction.y = 0;
+    plane->end_pos = end_pos;
+    plane->direction = create_direction(plane->start_pos, plane->end_pos);
     plane->speed = 8;
     plane->hitbox = create_plane_hitbox(plane->start_pos);
     plane->texture = sfTexture_createFromFile("assets/plane.png", NULL);

@@ -44,13 +44,16 @@ int do_simulation(void)
     simulation_t simu = create_simulation();
     sfVector2f pos1;
     sfVector2f pos2;
+    sfVector2f pos3;
 
     pos1.x = 10;
     pos1.y = 100;
     pos2.x = 10;
     pos2.y = 500;
-    create_plane(&simu, pos1);
-    create_plane(&simu, pos2);
+    pos3.x = 1000;
+    pos3.y = 800;
+    create_plane(&simu, pos1, pos3);
+    create_plane(&simu, pos2, pos3);
     simulation_loop(window, &event, bg->sprite, &simu);
     destroy_simulation(bg, &simu);
     sfRenderWindow_destroy(window);
