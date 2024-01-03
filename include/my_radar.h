@@ -27,6 +27,14 @@ typedef struct plane {
     int speed;
 }plane_t;
 
+typedef struct tower {
+    int id;
+    sfTexture *texture;
+    sfSprite *sprite;
+    sfCircleShape *area;
+    sfVector2f pos;
+}tower_t;
+
 typedef struct simu {
     linked_list_t *planes;
     linked_list_t *towers;
@@ -50,5 +58,12 @@ void destroy_plane_list(linked_list_t *planes);
 void update_planes(sfRenderWindow *window, simulation_t *simu);
 void draw_plane(sfRenderWindow *window, plane_t *plane,
     simulation_t *simu);
+
+void create_tower(simulation_t *simu, sfVector2f pos, int radius);
+void destroy_tower(tower_t *tower);
+void destroy_tower_list(linked_list_t *towers);
+void update_towers(sfRenderWindow *window, simulation_t *simu);
+
+sfVector2f sfvector2f_create(float x, float y);
 
 #endif /* !RADAR_H_ */

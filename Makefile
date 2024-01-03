@@ -7,6 +7,7 @@
 
 SRC	=	src/main.c	\
 		src/linked_list.c \
+		src/utility/sfvector2f_create.c	\
 		src/simulation/create_simulation.c	\
 		src/simulation/simulation_loop.c	\
 		src/simulation/destroy_simulation.c	\
@@ -14,6 +15,9 @@ SRC	=	src/main.c	\
 		src/plane/create_plane.c	\
 		src/plane/destroy_plane.c	\
 		src/plane/update_planes.c	\
+		src/tower/create_tower.c	\
+		src/tower/destroy_tower.c	\
+		src/tower/update_towers.c	\
 
 
 NAME = my_radar
