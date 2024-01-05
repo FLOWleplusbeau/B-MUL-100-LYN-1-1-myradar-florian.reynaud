@@ -16,26 +16,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-static char *get_file_buff(char *file_path)
-{
-    int fd;
-    char *buff;
-    int size;
-    int read_return;
-
-    fd = open(file_path, O_RDONLY);
-    if (fd < 0) {
-        buff = malloc(1);
-        buff[0] = '\0';
-        return buff;
-    }
-    buff = malloc(size + 1);
-    read_return = read(fd, buff, size);
-    buff[read_return] = '\0';
-    close(fd);
-    return buff;
-}
-
 static int get_length_word_array(char **word_array)
 {
     int length = 0;
@@ -91,10 +71,10 @@ static void free_word_array(char **word_array)
     free(word_array);
 }
 
-int create_entities(char *filepath, simulation_t *simu)
+int create_entities(char *file_buff, simulation_t *simu)
 {
     int rv = 0;
-    char **word_array = my_str_to_word_array(get_file_buff(filepath));
+    char **word_array = my_str_to_word_array(file_buff);
     int word_array_length = get_length_word_array(word_array);
     int i = 0;
 

@@ -17,6 +17,7 @@ int my_strncmp(char const *s1, char const *s2, int n);
 void my_swap(int *a, int *b);
 char *my_strupcase(char *str);
 int my_putstr(char const *str);
+int my_putstr_error(char const *str);
 char *my_strlowcase(char *str);
 int my_strlen(char const *str);
 char *my_strcapitalize(char *str);

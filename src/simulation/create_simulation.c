@@ -20,5 +20,6 @@ simulation_t create_simulation(void)
     simu.clock = sfClock_create();
     simu.show_hitboxes = 1;
     simu.show_sprites = 1;
+    simu.id_plane = 0;
     return simu;
 }

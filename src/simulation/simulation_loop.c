@@ -60,13 +60,15 @@ static int do_event(sfRenderWindow *window, sfEvent *event, simulation_t *simu)
 int simulation_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
     simulation_t *simu)
 {
-    while (sfRenderWindow_isOpen(window)){
+    while (sfRenderWindow_isOpen(window) && simu->planes != NULL){
         sfRenderWindow_clear(window, sfBlack);
         do_event(window, event, simu);
         sfRenderWindow_drawSprite(window, bg, NULL);
         update_planes(window, simu);
         update_towers(window, simu);
         planes_has_arrived(&simu->planes);
+        planes_collision(&simu->planes, &simu->towers);
+        destroy_dead_planes(&simu->planes);
         sfRenderWindow_display(window);
     }
 }

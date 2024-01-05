@@ -35,3 +35,45 @@ void destroy_plane_list(linked_list_t *planes)
         }
     planes = NULL;
 }
+
+void destroy_plane_by_id(linked_list_t **planes, int id)
+{
+    linked_list_t *current = *planes;
+    linked_list_t *next;
+    linked_list_t *prev = NULL;
+    plane_t *plane;
+
+    while (current != NULL){
+        next = current->next;
+        plane = (plane_t *)current->data;
+        if (plane->id == id){
+            destroy_plane(plane);
+            free(current);
+            delete_node(planes, prev, next);
+        } else {
+            prev = current;
+        }
+        current = next;
+    }
+}
+
+void destroy_dead_planes(linked_list_t **planes)
+{
+    linked_list_t *current = *planes;
+    linked_list_t *next;
+    linked_list_t *prev = NULL;
+    plane_t *plane;
+
+    while (current != NULL){
+        next = current->next;
+        plane = (plane_t *)current->data;
+        if (plane->alive == 0){
+            destroy_plane(plane);
+            free(current);
+            delete_node(planes, prev, next);
+        } else {
+            prev = current;
+        }
+        current = next;
+    }
+}

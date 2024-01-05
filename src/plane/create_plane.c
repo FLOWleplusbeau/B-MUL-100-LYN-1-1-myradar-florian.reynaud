@@ -75,6 +75,9 @@ void create_plane(simulation_t *simu, sfVector2f start_pos, sfVector2f end_pos,
     plane->angle = atan2(plane->direction.y, plane->direction.x);
     plane->hitbox = create_plane_hitbox(plane->start_pos, plane->angle);
     plane->texture = sfTexture_createFromFile("assets/plane.png", NULL);
+    plane->id = simu->id_plane;
+    simu->id_plane += 1;
+    plane->alive = 1;
     create_plane_sprite(plane);
     push_to_list(&simu->planes, plane);
 }

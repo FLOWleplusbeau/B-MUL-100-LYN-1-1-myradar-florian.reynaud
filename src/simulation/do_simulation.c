@@ -46,8 +46,14 @@ int do_simulation(char *filepath)
     background_t *bg = create_background();
     sfEvent event;
     simulation_t simu = create_simulation();
+    char *file_buff = get_file_buff(filepath);
 
-    create_entities(filepath, &simu);
+    if (file_buff[0] == '\0'){
+        my_putstr_error("Error: Could not read file\n");
+        return 84;
+    }
+    create_entities(file_buff, &simu);
+    free(file_buff);
     simulation_loop(window, &event, bg->sprite, &simu);
     destroy_simulation(bg, &simu);
     sfRenderWindow_destroy(window);
