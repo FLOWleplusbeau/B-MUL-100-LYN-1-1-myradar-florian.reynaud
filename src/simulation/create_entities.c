@@ -78,6 +78,15 @@ static void free_word_array(char **word_array)
     free(word_array);
 }
 
+static int create_entitie(char **word_array, int *i, simulation_t *simu,
+    int word_array_length)
+{
+    if (my_strcmp(word_array[*i], "A") == 0)
+        return create_start_plane(word_array, i, simu, word_array_length);
+    if (my_strcmp(word_array[*i], "T") == 0)
+        return create_start_tower(word_array, i, simu, word_array_length);
+}
+
 int create_entities(char *file_buff, simulation_t *simu)
 {
     int rv = 0;
@@ -90,10 +99,7 @@ int create_entities(char *file_buff, simulation_t *simu)
             my_strcmp(word_array[i], "T") != 0) {
             return 84;
         }
-        if (my_strcmp(word_array[i], "A") == 0)
-            rv = create_start_plane(word_array, &i, simu, word_array_length);
-        if (my_strcmp(word_array[i], "T") == 0)
-            rv = create_start_tower(word_array, &i, simu, word_array_length);
+        rv = create_entitie(word_array, &i, simu, word_array_length);
     }
     free_word_array(word_array);
     return rv;
