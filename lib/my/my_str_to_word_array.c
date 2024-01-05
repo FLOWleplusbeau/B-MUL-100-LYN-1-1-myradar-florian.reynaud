@@ -7,25 +7,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>
-
-static int my_char_isalpha(char c)
-{
-    if (c >= 'A' && c <= 'Z'){
-        return (1);
-    }
-    if (c >= 'a' && c <= 'z'){
-        return (1);
-    }
-    return (0);
-}
-
-static int my_char_isnum(char c)
-{
-    if (c >= '0' && c <= '9'){
-        return (1);
-    }
-    return (0);
-}
+#include "my.h"
 
 static void count_word_step(char const *str, int i, int *nb, int *in_word)
 {
@@ -102,14 +84,16 @@ static char **my_str_to_word_array2(char const *str, char **tab)
 char **my_str_to_word_array(char const *str)
 {
     char **tab;
+    int nb_word = count_word(str);
 
-    if (count_word(str) == 0){
+    if (nb_word == 0){
         tab = malloc(sizeof(char *));
         tab[0] = NULL;
     } else {
-        tab = malloc(sizeof(char *) * (count_word(str) + 1));
+        tab = malloc(sizeof(char *) * (nb_word + 1));
         tab[0] = malloc(sizeof(char) * (count_char_in_word(str, 0)) + 1);
         tab = my_str_to_word_array2(str, tab);
+        tab[nb_word] = NULL;
     }
     return tab;
 }

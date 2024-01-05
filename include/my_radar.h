@@ -25,6 +25,7 @@ typedef struct plane {
     sfVector2f end_pos;
     sfVector2f direction;
     int speed;
+    float angle;
 }plane_t;
 
 typedef struct tower {
@@ -46,18 +47,20 @@ typedef struct simu {
 int main_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
     simulation_t *simu);
 simulation_t create_simulation(void);
-int do_simulation(void);
+int do_simulation(char *filepath);
 void destroy_simulation(background_t *bg, simulation_t *simu);
 int simulation_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
     simulation_t *simu);
+int create_entities(char *filepath, simulation_t *simu);
 
-void create_plane(simulation_t *simu, sfVector2f start_pos,
-    sfVector2f end_pos);
+void create_plane(simulation_t *simu, sfVector2f start_pos, sfVector2f end_pos,
+    int speed);
 void destroy_plane(plane_t *plane);
 void destroy_plane_list(linked_list_t *planes);
 void update_planes(sfRenderWindow *window, simulation_t *simu);
 void draw_plane(sfRenderWindow *window, plane_t *plane,
     simulation_t *simu);
+void planes_has_arrived(linked_list_t **planes);
 
 void create_tower(simulation_t *simu, sfVector2f pos, int radius);
 void destroy_tower(tower_t *tower);

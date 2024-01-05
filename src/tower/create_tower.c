@@ -17,6 +17,7 @@ sfCircleShape *create_tower_area(sfVector2f pos, int radius)
     sfCircleShape *area = sfCircleShape_create();
     sfVector2f origin;
 
+    radius = radius * WINDOW_LENGTH / 100;
     origin.x = radius;
     origin.y = radius;
     sfCircleShape_setOrigin(area, origin);

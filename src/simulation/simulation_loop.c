@@ -66,6 +66,7 @@ int simulation_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
         sfRenderWindow_drawSprite(window, bg, NULL);
         update_planes(window, simu);
         update_towers(window, simu);
+        planes_has_arrived(&simu->planes);
         sfRenderWindow_display(window);
     }
 }

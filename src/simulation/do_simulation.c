@@ -11,6 +11,10 @@
 #include "../../include/mylist.h"
 #include "../../include/my_radar.h"
 #include <stdlib.h>
+#include <stdio.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
 
 static sfRenderWindow *create_window(void)
 {
@@ -36,19 +40,14 @@ static background_t *create_background(void)
     return bg;
 }
 
-int do_simulation(void)
+int do_simulation(char *filepath)
 {
     sfRenderWindow *window = create_window();
     background_t *bg = create_background();
     sfEvent event;
     simulation_t simu = create_simulation();
-    sfVector2f pos1 = sfvector2f_create(400, 600);
-    sfVector2f pos2 = sfvector2f_create(10, 500);
-    sfVector2f pos3 = sfvector2f_create(1000, 800);
 
-    create_plane(&simu, pos1, pos3);
-    create_plane(&simu, pos2, pos3);
-    create_tower(&simu, pos1, 900);
+    create_entities(filepath, &simu);
     simulation_loop(window, &event, bg->sprite, &simu);
     destroy_simulation(bg, &simu);
     sfRenderWindow_destroy(window);
