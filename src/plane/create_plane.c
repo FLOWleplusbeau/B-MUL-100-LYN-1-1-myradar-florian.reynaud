@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include <math.h>
 
-sfRectangleShape *create_plane_hitbox(sfVector2f start_pos, float angle)
+static sfRectangleShape *create_plane_hitbox(sfVector2f start_pos, float angle)
 {
     sfRectangleShape *rect = sfRectangleShape_create();
     sfVector2f size;

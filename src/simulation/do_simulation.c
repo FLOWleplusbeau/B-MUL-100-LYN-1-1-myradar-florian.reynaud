@@ -52,7 +52,10 @@ int do_simulation(char *filepath)
         my_putstr_error("Error: Could not read file\n");
         return 84;
     }
-    create_entities(file_buff, &simu);
+    if (create_entities(file_buff, &simu) != 0){
+        my_putstr_error("Error: File is invalid\n");
+        return 84;
+    }
     free(file_buff);
     simulation_loop(window, &event, bg->sprite, &simu);
     destroy_simulation(bg, &simu);

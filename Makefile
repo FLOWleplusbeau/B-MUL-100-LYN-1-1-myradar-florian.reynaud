@@ -22,6 +22,8 @@ SRC	=	src/main.c	\
 		src/tower/create_tower.c	\
 		src/tower/destroy_tower.c	\
 		src/tower/update_towers.c	\
+		src/blueprint_plane/create_blueprint_plane.c	\
+		src/blueprint_plane/blueprint_to_plane.c	\
 
 
 NAME = my_radar

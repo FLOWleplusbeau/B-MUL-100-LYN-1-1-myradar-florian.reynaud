@@ -29,6 +29,13 @@ typedef struct plane {
     int alive;
 }plane_t;
 
+typedef struct plane_b {
+    sfVector2f start_pos;
+    sfVector2f end_pos;
+    int speed;
+    int start_time;
+}plane_blueprint_t;
+
 typedef struct tower {
     int id;
     sfTexture *texture;
@@ -40,6 +47,7 @@ typedef struct tower {
 typedef struct simu {
     linked_list_t *planes;
     linked_list_t *towers;
+    linked_list_t *blueprint_planes;
     sfClock *clock;
     int show_hitboxes;
     int show_sprites;
@@ -62,6 +70,10 @@ int simulation_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
     simulation_t *simu);
 char *get_file_buff(char *file_path);
 int create_entities(char *file_buff, simulation_t *simu);
+
+void create_blueprint_plane(simulation_t *simu, plane_blueprint_t temp_plane);
+void blueprint_to_plane(simulation_t *simu,
+    linked_list_t **blueprint_planes);
 
 void create_plane(simulation_t *simu, sfVector2f start_pos, sfVector2f end_pos,
     int speed);

@@ -60,8 +60,10 @@ static int do_event(sfRenderWindow *window, sfEvent *event, simulation_t *simu)
 int simulation_loop(sfRenderWindow *window, sfEvent *event, sfSprite *bg,
     simulation_t *simu)
 {
-    while (sfRenderWindow_isOpen(window) && simu->planes != NULL){
+    while (sfRenderWindow_isOpen(window) &&
+        (simu->planes != NULL || simu->blueprint_planes != NULL)) {
         sfRenderWindow_clear(window, sfBlack);
+        blueprint_to_plane(simu, &simu->blueprint_planes);
         do_event(window, event, simu);
         sfRenderWindow_drawSprite(window, bg, NULL);
         update_planes(window, simu);

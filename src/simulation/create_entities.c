@@ -29,20 +29,23 @@ static int get_length_word_array(char **word_array)
 static int create_start_plane(char **word_array, int *i, simulation_t *simu,
     int word_array_length)
 {
-    sfVector2f start_pos;
-    sfVector2f end_pos;
-    int speed;
+    plane_blueprint_t plane;
 
-    if (*i + 6 >= word_array_length){
+    if (*i + 6 >= word_array_length)
         return 84;
+    for (int j = 1; j < 7; j++){
+        if (!my_str_isnum(word_array[*i + j])) {
+            return 84;
+        }
     }
-    start_pos.x = my_getnbr(word_array[*i + 1]);
-    start_pos.y = my_getnbr(word_array[*i + 2]);
-    end_pos.x = my_getnbr(word_array[*i + 3]);
-    end_pos.y = my_getnbr(word_array[*i + 4]);
-    speed = my_getnbr(word_array[*i + 5]);
+    plane.start_pos.x = my_getnbr(word_array[*i + 1]);
+    plane.start_pos.y = my_getnbr(word_array[*i + 2]);
+    plane.end_pos.x = my_getnbr(word_array[*i + 3]);
+    plane.end_pos.y = my_getnbr(word_array[*i + 4]);
+    plane.speed = my_getnbr(word_array[*i + 5]);
+    plane.start_time = my_getnbr(word_array[*i + 6]);
     *i += 7;
-    create_plane(simu, start_pos, end_pos, speed);
+    create_blueprint_plane(simu, plane);
     return 0;
 }
 
@@ -52,8 +55,12 @@ static int create_start_tower(char **word_array, int *i, simulation_t *simu,
     sfVector2f pos;
     int radius;
 
-    if (*i + 3 >= word_array_length){
+    if (*i + 3 >= word_array_length)
         return 84;
+    for (int j = 1; j < 4; j++){
+        if (!my_str_isnum(word_array[*i + j])) {
+            return 84;
+        }
     }
     pos.x = my_getnbr(word_array[*i + 1]);
     pos.y = my_getnbr(word_array[*i + 2]);
@@ -78,7 +85,7 @@ int create_entities(char *file_buff, simulation_t *simu)
     int word_array_length = get_length_word_array(word_array);
     int i = 0;
 
-    while (i < word_array_length) {
+    while (i < word_array_length && rv == 0) {
         if (my_strcmp(word_array[i], "A") != 0 &&
             my_strcmp(word_array[i], "T") != 0) {
             return 84;
@@ -87,8 +94,6 @@ int create_entities(char *file_buff, simulation_t *simu)
             rv = create_start_plane(word_array, &i, simu, word_array_length);
         if (my_strcmp(word_array[i], "T") == 0)
             rv = create_start_tower(word_array, &i, simu, word_array_length);
-        if (rv != 0)
-            break;
     }
     free_word_array(word_array);
     return rv;

@@ -16,6 +16,7 @@ simulation_t create_simulation(void)
     simulation_t simu;
 
     simu.planes = NULL;
+    simu.blueprint_planes = NULL;
     simu.towers = NULL;
     simu.clock = sfClock_create();
     simu.show_hitboxes = 1;

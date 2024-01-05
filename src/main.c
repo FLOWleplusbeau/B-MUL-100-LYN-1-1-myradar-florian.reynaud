@@ -33,8 +33,11 @@ int main(int ac, char **av)
 
     if (ac == 2 && my_strcmp(av[1], "-h") == 0){
         put_description();
-    } else if (ac == 2){
-        return_code = do_simulation(av[1]);
     }
+    if (ac != 2){
+        my_putstr_error("Error: Program take exactly one parameter\n");
+        return 84;
+    }
+    return_code = do_simulation(av[1]);
     return return_code;
 }
